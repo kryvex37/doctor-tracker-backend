@@ -58,11 +58,20 @@ app.use((err, req, res, next) => {
 });
 
 async function startServer() {
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (error) {
+    console.error(`Failed to connect to MongoDB: ${error.message}`);
+    process.exit(1);
+  }
 
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
