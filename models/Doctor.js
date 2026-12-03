@@ -32,6 +32,53 @@ const doctorSchema = new mongoose.Schema(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address'],
     },
+    verificationStatus: {
+      type: String,
+      enum: ['unverified', 'pending', 'verified'],
+      default: 'unverified',
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    licenseNumber: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    verificationNotes: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    verifiedAt: {
+      type: Date,
+      default: null,
+    },
+    status: {
+      type: String,
+      enum: ['active', 'inactive', 'suspended'],
+      default: 'active',
+      index: true,
+    },
+    surgeriesCount: {
+      type: Number,
+      default: 0,
+      min: [0, 'Surgeries count cannot be negative'],
+    },
+    previousWorkHistory: [
+      {
+        organization: { type: String, trim: true },
+        role: { type: String, trim: true },
+        period: { type: String, trim: true },
+        notes: { type: String, trim: true },
+      },
+    ],
+    previousWorkSummary: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
   { timestamps: true }
 );

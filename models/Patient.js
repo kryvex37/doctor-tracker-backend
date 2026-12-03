@@ -28,6 +28,23 @@ const patientSchema = new mongoose.Schema(
       required: [true, 'Doctor is required'],
       index: true,
     },
+    status: {
+      type: String,
+      enum: ['active', 'inactive', 'discharged'],
+      default: 'active',
+      index: true,
+    },
+    prescriptions: [
+      {
+        medication: { type: String, trim: true },
+        dosage: { type: String, trim: true },
+        frequency: { type: String, trim: true },
+        duration: { type: String, trim: true },
+        notes: { type: String, trim: true },
+        prescribedBy: { type: String, trim: true },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
   },
   { timestamps: true }
 );
